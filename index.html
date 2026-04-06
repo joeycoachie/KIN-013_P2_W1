@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movement OS | KIN-013 Phase 2 (Week 1)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap');
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #050505; 
+            color: #ffffff; 
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3 { 
+            font-family: 'Playfair Display', serif; 
+        }
+        
+        /* Custom scrollbar for deep dark theme */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333333; border-radius: 0; }
+        ::-webkit-scrollbar-thumb:hover { background: #555555; }
+        
+        /* Hide inactive phases smoothly */
+        .phase-content { display: none; }
+        .phase-content.active { display: block; animation: fadeIn 0.3s ease-in; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col md:flex-row overflow-hidden">
+
+    <aside class="w-full md:w-80 border-b md:border-b-0 md:border-r border-[#333333] bg-[#050505] p-8 flex flex-col overflow-y-auto">
+        <div class="mb-12">
+            <p class="text-xs tracking-widest text-gray-500 font-bold uppercase mb-2">Protocol</p>
+            <h1 class="text-3xl text-white">KIN-013</h1>
+            <p class="text-sm text-gray-400 mt-2">Phase 2: Week 1 (Crucible)</p>
+        </div>
+
+        <nav class="flex-1 space-y-4" id="nav-menu">
+            <button onclick="switchPhase('primer')" class="nav-btn w-full text-left p-4 border border-[#333333] bg-[#111111] hover:border-gray-500 transition-colors active-nav">
+                <span class="text-xs text-gray-500 block mb-1">0:00 - 10:00</span>
+                <span class="font-semibold tracking-wide">1. Primer</span>
+            </button>
+            <button onclick="switchPhase('anchor')" class="nav-btn w-full text-left p-4 border border-[#333333] hover:border-gray-500 transition-colors">
+                <span class="text-xs text-gray-500 block mb-1">10:00 - 25:00</span>
+                <span class="font-semibold tracking-wide">2. Anchor</span>
+            </button>
+            <button onclick="switchPhase('crucible')" class="nav-btn w-full text-left p-4 border border-[#333333] hover:border-gray-500 transition-colors">
+                <span class="text-xs text-gray-500 block mb-1">25:00 - 40:00</span>
+                <span class="font-semibold tracking-wide">3. Crucible</span>
+            </button>
+            <button onclick="switchPhase('unwind')" class="nav-btn w-full text-left p-4 border border-[#333333] hover:border-gray-500 transition-colors">
+                <span class="text-xs text-gray-500 block mb-1">40:00 - 50:00</span>
+                <span class="font-semibold tracking-wide">4. Unwind</span>
+            </button>
+        </nav>
+    </aside>
+
+    <main class="flex-1 bg-[#050505] p-8 md:p-16 overflow-y-auto" id="content-area">
+        
+        <div id="primer" class="phase-content active">
+            <h2 class="text-4xl mb-2">The Primer (Decompress)</h2>
+            <p class="text-gray-400 mb-12 uppercase tracking-widest text-sm">Mermaid Z-Sit</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <div class="bg-[#111111] border border-[#333333] p-8">
+                    <h3 class="text-xl mb-4 text-gray-300">Execution Steps</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none focus:ring-0 w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Dynamic push (3 reps)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none focus:ring-0 w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Spatial Hold: Reach arm backwards (open anterior)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none focus:ring-0 w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Spatial Sweep: Thread the needle</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Wolf Cue</h3>
+                        <p class="text-gray-200">Isolate lateral flexion. Do not allow the pelvis to shift to buy false range in the ribs.</p>
+                    </div>
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Shepherd Cue</h3>
+                        <p class="text-gray-200 italic font-light">"Glue your opposite sit-bone to the carriage like a heavy anchor."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border border-red-900/50 bg-[#110505] p-8">
+                <h3 class="text-red-500 font-bold uppercase tracking-widest text-sm mb-2">Safety Gate (QA Fail)</h3>
+                <p class="text-red-200 text-lg">Pelvis shifting or lifting off the mat during the lateral bend.</p>
+            </div>
+        </div>
+
+        <div id="anchor" class="phase-content">
+            <h2 class="text-4xl mb-2">The Anchor (Stabilize)</h2>
+            <p class="text-gray-400 mb-12 uppercase tracking-widest text-sm">Side-Lying Leg Series</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <div class="bg-[#111111] border border-[#333333] p-8">
+                    <h3 class="text-xl mb-4 text-gray-300">Execution Steps</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Isotonic: 8x Abduction (Lift and lower)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Isometric Hold: Hold peak abduction for 10 seconds</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Spatial Pulse: Pulse backward into extension (8x)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Wolf Cue</h3>
+                        <p class="text-gray-200">Pre-exhaust Glute Medius. Maintain strict vertical alignment of the ASIS.</p>
+                    </div>
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Shepherd Cue</h3>
+                        <p class="text-gray-200 italic font-light">"Keep your hip headlights pointing straight ahead at the wall."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border border-red-900/50 bg-[#110505] p-8">
+                <h3 class="text-red-500 font-bold uppercase tracking-widest text-sm mb-2">Safety Gate (QA Fail)</h3>
+                <p class="text-red-200 text-lg">Top hip rolling backward to artificially gain height on the leg lift.</p>
+            </div>
+        </div>
+
+        <div id="crucible" class="phase-content">
+            <h2 class="text-4xl mb-2">The Crucible (Tax)</h2>
+            <p class="text-gray-400 mb-12 uppercase tracking-widest text-sm">Short Box Twist (The Barber Pole)</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <div class="bg-[#111111] border border-[#333333] p-8">
+                    <h3 class="text-xl mb-4 text-gray-300">Execution Steps</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Baseline: Round back, twist R/L, return to center.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Isometric Tax: Twist to tight side, hold 5 seconds.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Resistance: Twist away from anchor with band/ring.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Extension Add-on: Twist, hinge back 2 inches, hold.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Wolf Cue</h3>
+                        <p class="text-gray-200">Rotation must occur above T12. The pelvis is locked in concrete.</p>
+                    </div>
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Shepherd Cue</h3>
+                        <p class="text-gray-200 italic font-light">"Wring your waist out like a wet towel, but do not let your hips slide."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border border-red-900/50 bg-[#110505] p-8 border-l-4 border-l-red-500">
+                <h3 class="text-red-500 font-bold uppercase tracking-widest text-sm mb-2">CRITICAL Safety Gate (QA Fail)</h3>
+                <p class="text-red-200 text-lg">Client holds their breath (Gym bracing) or the Right Hip hikes up off the box.</p>
+            </div>
+        </div>
+
+        <div id="unwind" class="phase-content">
+            <h2 class="text-4xl mb-2">The Integration (Unwind)</h2>
+            <p class="text-gray-400 mb-12 uppercase tracking-widest text-sm">Cadillac Push Through</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <div class="bg-[#111111] border border-[#333333] p-8">
+                    <h3 class="text-xl mb-4 text-gray-300">Execution Steps</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Forward Glide: Both hands on bar, decompress L-Spine.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Single Arm Saw: Right hand on bar, left arm reaches back.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Wolf Cue</h3>
+                        <p class="text-gray-200">Rotary decompression. Slow, deep rotation unwinding the obliques.</p>
+                    </div>
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Shepherd Cue</h3>
+                        <p class="text-gray-200 italic font-light">"Slide your angel wings wide apart. Let the bar pull the tension out."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border border-red-900/50 bg-[#110505] p-8">
+                <h3 class="text-red-500 font-bold uppercase tracking-widest text-sm mb-2">Safety Gate (QA Fail)</h3>
+                <p class="text-red-200 text-lg">Cervical spine loading or pushing from the neck instead of the lats.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        function switchPhase(phaseId) {
+            // Hide all phases
+            document.querySelectorAll('.phase-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            // Show selected phase
+            document.getElementById(phaseId).classList.add('active');
+            
+            // Update nav styling
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-[#111111]');
+            });
+            event.currentTarget.classList.add('bg-[#111111]');
+        }
+    </script>
+</body>
+</html>
